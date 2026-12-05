@@ -122,6 +122,7 @@ button:focus-visible {
 /* ---------- Raccoon scene ---------- */
 
 .scene {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -131,6 +132,34 @@ button:focus-visible {
 }
 
 .scene svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* "click to throw": fades in after the opening throw, leaves after the first click. */
+.scene-hint {
+  position: absolute;
+  left: 54%;
+  bottom: 9%;
+  transform: translateX(-50%);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  color: var(--white);
+  opacity: 0;
+  pointer-events: none;
+  animation: hint-in 0.9s ease 3.6s forwards, hint-breathe 3.2s ease-in-out 4.5s infinite alternate;
+  transition: opacity 0.4s ease;
+}
+
+.scene:hover .scene-hint { animation: none; opacity: 0.95; }
+.scene.is-used .scene-hint { animation: none; opacity: 0; }
+
+@keyframes hint-in { to { opacity: 0.7; } }
+@keyframes hint-breathe { from { opacity: 0.7; } to { opacity: 0.4; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-hint { animation: none; opacity: 0.7; }
+}
 
 /* ---------- Sections ---------- */
 

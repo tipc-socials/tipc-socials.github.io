@@ -2,6 +2,8 @@
 // Drawn as SVG and animated frame by frame so motion can follow real curves
 // (anticipation, arcs, follow-through, squash and stretch).
 // Throws once when first visible; click to throw again (three darts per turn).
+// Until the first click a quiet caption says so, and hovering makes the raccoon
+// pick up a dart and take aim.
 (function () {
   "use strict";
 
@@ -248,6 +250,12 @@
   let twitchAt = -Infinity;
   let visible = false;
   let looping = false;
+  let hovering = false;
+  let ready = 0; // 0 = arm at rest, 1 = dart raised, waiting for the click
+  let lastFrame = 0;
+
+  // Where the arm goes while the pointer is over the scene.
+  const READY = { upper: 38, fore: -58, dart: -16, lean: -1.5, head: -3, held: 1 };
 
   function gauss() {
     return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
@@ -316,6 +324,12 @@
     const t = throwAt === null ? Infinity : now - throwAt;
     const p = pose(t);
     const idle = reduceMotion ? 0 : 1;
+
+    // Ease toward the ready pose on hover; a throw takes over from wherever it is.
+    const frame = Math.min(100, now - lastFrame);
+    lastFrame = now;
+    ready += ((hovering && throwAt === null ? 1 : 0) - ready) * (1 - Math.exp(-frame / 130));
+    for (const k in READY) p[k] += (READY[k] - p[k]) * ready;
 
     // Breathing and squash/stretch on the whole body, pivoting at the feet.
     const breath = idle * Math.sin((now / 3400) * 2 * Math.PI);
@@ -451,7 +465,23 @@
     requestAnimationFrame(step);
   }
 
-  scene.addEventListener("click", throwDart);
+  // A caption between the raccoon and the board, gone after the first click.
+  const hint = document.createElement("span");
+  hint.className = "scene-hint";
+  hint.setAttribute("aria-hidden", "true");
+  hint.textContent = window.matchMedia("(hover: hover)").matches ? "click to throw" : "tap to throw";
+  scene.append(hint);
+
+  scene.addEventListener("click", () => {
+    scene.classList.add("is-used");
+    throwDart();
+  });
+  scene.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse") hovering = true;
+  });
+  scene.addEventListener("pointerleave", () => {
+    hovering = false;
+  });
 
   render(0);
   if (reduceMotion) {
