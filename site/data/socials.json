@@ -137,30 +137,21 @@
     },
     {
       "date": "2026-12-10",
-      "place": "TBD",
-      "kind": "tbd",
+      "place": "Skip",
+      "kind": "skip",
       "link": "",
       "location": "",
-      "notes": "",
-      "gif": ""
+      "notes": "TIP-C Holiday Party",
+      "gif": "Jgkj7pOU0e6etmQNAm"
     },
     {
       "date": "2026-12-17",
-      "place": "Potential skip",
-      "kind": "maybe",
-      "link": "",
-      "location": "",
-      "notes": "There may be a TIP-C holiday party",
-      "gif": ""
-    },
-    {
-      "date": "2026-12-24",
       "place": "Break",
       "kind": "break",
       "link": "",
       "location": "",
       "notes": "Winter Break. Future dates TBD.",
-      "gif": ""
+      "gif": "SuIllCjjdA9bWWyqcD"
     }
   ],
   "places": [
